@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<title>La Última Noche</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at center,
+    #0a0a0a 0%,
+    #050505 40%,
+    #000 100%
+  );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(40,40,40,0.25) 0%,
+    rgba(10,10,10,0.6) 30%,
+    rgba(0,0,0,0.75) 70%
+  );
+}
+
+.tv-container {
+  position: relative;
+  z-index: 2;
+  width: 70vh;
+  aspect-ratio: 4 / 3;
+  overflow: visible;
+  border-radius: 12px;
+
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,0.85),
+    0 30px 120px rgba(0,0,0,0.7);
+}
+
+.tv-container::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 120, 255, 0.4),
+    transparent 70%
+  );
+  filter: blur(40px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.tv-container video {
+  width: 100%;
+  display: block;
+  border-radius: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.tv-container .vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 60%,
+    rgba(0,0,0,0.6) 100%
+  );
+  pointer-events: none;
+  z-index: 3;
+}
+
+.tv-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("textura.png");
+  background-size: cover;
+  opacity: 0.08; /* muy bajo */
+  mix-blend-mode: overlay; /* clave */
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 20px;
+}
+
+.room {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.room::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  pointer-events: none;
+  z-index: 1;
+
+  background: linear-gradient(
+    to top,
+    rgba(5,15,35,0.9) 0%,
+    rgba(5,15,35,0.6) 20%,
+    rgba(5,15,35,0.3) 40%,
+    rgba(0,0,0,0.0) 70%
+  );
+}
+.room::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 40%;
+  pointer-events: none;
+  z-index: 2;
+
+  background: linear-gradient(
+    to top,
+    rgba(0,90,255,0.25) 0%,
+    rgba(0,90,255,0.15) 30%,
+    transparent 70%
+  );
+}
+
+.tv-glow {
+  position: absolute;
+  width: 120vh;
+  aspect-ratio: 4 / 3;
+  left: 50%;
+  top: 50%;   /* más arriba */
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    rgba(255,255,255,0.06) 0%,
+    rgba(255,255,255,0.05) 35%,
+    transparent 70%
+  );
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.glitch{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(255,255,255,0.03) 3px
+  );
+  mix-blend-mode: overlay;
+  opacity: 0.05;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="room">
+  <div class="tv-glow"></div>
+  <div class="tv-container">
+    <video autoplay muted loop playsinline>
+    <source src="laultimanoche.0.mp4" type="video/mp4">
+    </video>
+    <div class="vignette"></div>
+    <div class="glitch"></div>
+  </div>
+</div>
+
+<script>
+const glitch = document.querySelector(".glitch");
+
+function randomFlicker() {
+  const randomOpacity = Math.random() < 0.7 
+    ? 0 
+    : Math.random() * 0.15;
+
+  const randomDuration = Math.random() * 400 + 100;
+
+  glitch.style.opacity = randomOpacity;
+  setTimeout(randomFlicker, randomDuration);
+}
+
+randomFlicker();
+
+const container = document.querySelector(".tv-container");
+
+function pulseHalo() {
+  const glow = 0.15 + Math.random() * 0.2;
+  const spread = 60 + Math.random() * 40;
+
+  container.style.setProperty("--glowOpacity", glow);
+  container.style.setProperty("--glowSpread", spread + "px");
+
+  setTimeout(pulseHalo, Math.random() * 3000 + 1500);
+}
+
+pulseHalo();
+
+const glowLayer = document.querySelector(".tv-glow");
+
+function ambientFlicker() {
+  const intensity = 0.08 + Math.random() * 0.06;
+  glowLayer.style.opacity = intensity;
+  setTimeout(ambientFlicker, 80 + Math.random() * 120);
+}
+
+ambientFlicker();
+</script>
+
+</body>
+</html>
